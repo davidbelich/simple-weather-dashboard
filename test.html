@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather‑Condition Gradient Editor</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 2rem;
+    background:#fafafa;
+  }
+  h1 {margin-bottom:0.3rem;}
+  .grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .card {
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+    background:#fff;
+  }
+  .preview {
+    height:120px;
+    width:100%;
+    transition:background 0.3s ease;
+  }
+  .info {
+    padding:0.8rem 1rem;
+  }
+  .info h3 {
+    margin:0 0 0.4rem;
+    font-size:1.1rem;
+  }
+  .inputs {
+    display:flex;
+    gap:0.4rem;
+    margin-top:0.4rem;
+  }
+  .inputs input {
+    flex:1;
+    padding:0.3rem;
+    font-size:0.85rem;
+    border:1px solid #ccc;
+    border-radius:4px;
+    text-align:center;
+  }
+  .copyBtn {
+    margin-top:0.5rem;
+    padding:0.3rem 0.6rem;
+    font-size:0.8rem;
+    background:#1976d2;
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+  }
+  .copyBtn:hover {background:#1565c0;}
+</style>
+</head>
+<body>
+
+<h1>Weather‑Condition Gradient Editor</h1>
+<p>Edit the two HEX values for each condition (day, twilight, night). The preview updates as you type. Click “Copy CSS” to copy the ready‑to‑use gradient string.</p>
+
+<div class="grid" id="grid"></div>
+
+<script>
+    /* -----------------------------------------------------------------
+       Gradient map – keys are the four periods we care about
+       ----------------------------------------------------------------- */
+    const GRADIENTS = {
+      morning: 'linear-gradient(to bottom right, #e887b4, #5fa2a0)',
+      day:     'linear-gradient(to bottom right, #f7f580, #87e8e5)',
+      evening: 'linear-gradient(to bottom right, #f78083, #51566c)',
+      night:   'linear-gradient(to bottom right, #493548, #4b4e6d)'
+    };
+    
+    /* -----------------------------------------------------------------
+       Determine which period the current hour falls into
+       ----------------------------------------------------------------- */
+    function getPeriod() {
+      const hour = new Date().getHours(); // 0‑23
+      if (hour >= 6 && hour < 12)  return 'morning';
+      if (hour >= 12 && hour < 18) return 'day';
+      if (hour >= 18 && hour < 22) return 'evening';
+      return 'night';                 // 22‑06
+    }
+    
+    /* -----------------------------------------------------------------
+       Apply the appropriate gradient to the page
+       ----------------------------------------------------------------- */
+    function applyGradient() {
+      const period = getPeriod();
+      document.body.style.background = GRADIENTS[period];
+      document.getElementById('msg').textContent =
+        `It's ${period} – using the “Clear” gradient.`;
+    }
+    
+    /* Run once on page load */
+    applyGradient();
+    </script>
+    
+</body>
+</html>
