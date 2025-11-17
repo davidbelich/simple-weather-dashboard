@@ -32,6 +32,12 @@ svg {
       margin: 0;
       min-height: 900px;
       display: inline-block;
+      background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
     }
 
     .weather {
@@ -44,7 +50,7 @@ svg {
     }
     
     .day {
-      margin-bottom: .5rem;
+      /* margin-bottom: .5rem; */
       canvas { display: none;}
     }
 
@@ -444,7 +450,7 @@ svg {
 <span class="block">Today: ${Math.floor(daily.temp.min)}°F - ${Math.floor(daily.temp.max)}°F</span>
 
 		  <span class="block" >Humidity: ${cur.humidity}%</span><span class="block" > Wind: ${cur.wind_speed}mph</span>
-      <span class="block">Tomorrow: ${data.daily[1].summary}</span>
+      <span class="block">Tomorrow: ${data.daily[1].summary}, ${Math.floor(data.daily[1].temp.min)}°F-${Math.floor(data.daily[1].temp.max)}°F</span>
       </p>
     `;
         // curDiv.innerHTML = `
