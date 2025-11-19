@@ -1,0 +1,199 @@
+@import url(https://fonts.bunny.net/css?family=martian-mono);
+
+/* default day/night == light/dark, and the transitional times like morning/evening change via js */
+/* core tokens – default to light mode i.e. daytime */
+:root {
+  /* neutrals */
+  --color-bg: linear-gradient(to bottom right, #90caf9, #42a5f5);
+  --color-overlay-pm: linear-gradient(to bottom right, #664E65, #01130C);
+  --color-overlay-am: #linear-gradient(to bottom right, #e887b4, #5fa2a0);
+
+  /* panal background + transparency */
+  --color-surface: #90caf9;
+  --color-text: #000000;
+  --color-border: #000000;
+  /* border */
+
+  /* accent */
+  --color-primary: #42a5f5;
+  /* primary, button bkgd maybe? */
+  --color-primary-fg: #000000;
+  /* i.e. the button/svg fill */
+
+  /* elevation/shadow */
+  --shadow-elev-1: 0 0 2px #000000;
+
+  /* misc */
+  --canvas-opacity: 0%;
+}
+
+/* PAINT THE BODY BACKGROUND TOO? OR NM maybe*/
+html.night {
+    /* neutrals */
+    --color-bg: linear-gradient(to bottom right, #493548, #4b4e6d);
+    --color-overlay-am: linear-gradient(to bottom right, #493548, #5fa2a0);
+    --color-overlay-pm: linear-gradient(to bottom right, #4b4e6d, #664E65);
+
+    --color-surface: #493548;
+    /* panal background + transparency */
+    --color-text: #ffffff;
+    /* text color */
+    --color-border: #ffffff;
+    /* border */
+
+    /* accent */
+    --color-primary: #4b4e6d;
+    /* primary, button bkgd maybe? */
+    --color-primary-fg: #ffffff;
+    /* i.e. the button/svg fill */
+
+    /* elevation/shadow */
+    --shadow-elev-1: 0 0 2px #ffffff;
+
+    /* misc */
+    --canvas-opacity: 70%;
+}
+
+#background {
+  background: var(--color-bg);
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#background-overlay {
+  background: none;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 20%;
+}
+
+.morning #background-overlay {
+  background: var(--color-overlay-am);
+}
+
+.evening #background-overlay {
+  background: var(--color-overlay-am);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: var(--canvas-opacity);
+  z-index: 30;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-family: 'Martian Mono', monospace;
+  padding: 4rem;
+  margin: 0;
+  color: var(--color-text);
+}
+
+svg {
+  width: 32px;
+}
+
+.container {
+  position: relative;
+  z-index: 40;
+}
+
+.container .weather {
+  margin-top: 1rem;
+  max-width: 450px;
+}
+
+.weather img#current-conditions {
+  filter: drop-shadow(var(--shadow-elev-1));
+  max-width: 300px;
+  min-width: 300px;
+}
+
+.weather .current-temp {
+  font-weight: 800;
+  display: block;
+  font-size: 100px;
+}
+
+button {
+  background: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  border: var(--color-border) solid 1px;
+  border-radius: 32px;
+  position: relative;
+  left: -23px;
+  top: -10px;
+}
+
+button img {
+  width: 24px;
+}
+
+button svg {
+  stroke: var(--color-border);
+}
+
+button:hover {
+  background: var(--color-border);
+}
+
+.block {
+  line-height: 1.5rem;
+  display: block;
+  font-size: 14px;
+  margin: 0.5rem 0;
+}
+
+.details {
+  margin-top: 5rem;
+  padding-left: 1rem;
+  border-left: var(--color-border) solid 1px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+
+
+/* body.morning #background {
+      background: linear-gradient(to bottom right, #e887b4, #5fa2a0);
+    }
+
+    body.day #background {
+      background: linear-gradient(to bottom right, #90caf9, #42a5f5);
+    } */
+
+/* body.evening #background {
+      background: linear-gradient(to bottom right, #664E65, #01130C);
+    }
+
+/* body.night #background {
+      background: linear-gradient(to bottom right, #493548, #4b4e6d) !important; }
+}
+      
