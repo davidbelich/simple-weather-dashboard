@@ -1,57 +1,90 @@
-# .forgejo/workflows/inline-assets.yml
-name: Inline external JS/CSS into index.html
+# .forgejo/workflows/inline-deploy.yml
+name: Inline assets + Deploy to server
 
-# Trigger on pushes that affect the HTML or its assets, and allow manual runs
+# ------------------------------------------------------------------
+# Triggers
+# -------------------------------------------------------------
 on:
   push:
     paths:
       - 'index.html'
       - '**/*.js'
       - '**/*.css'
-  workflow_dispatch: {}
+  workflow_dispatch: {}          # manual runs
 
+# -------------------------------------------------------------
+# Job 1 – Inline assets (same as before)
+# ---------------------------------------------------------
 jobs:
   inline:
-    runs-on: codeberg-tiny   # or the label of your self‑hosted runner
+    runs-on: docker                 # or your self‑hosted runner label
+    outputs:
+      artifact-name: inlined-index  # expose artifact name to later jobs
 
     steps:
-      # ----------------------------------------------
-      # 1️⃣ Checkout the repository
-      # ----------------------------------------
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # read‑only checkout
 
-      # -------------------------------------------------
-      # 2️⃣ Set up Node.js (the runner already has it, but we ensure the version)
-      # -------------------------------------------------
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # ----------------------------------------
-      # 3️⃣ Run the helper script
-      # -------------------------------------------------
       - name: Inline external assets
         run: node inline-assets.js
 
-      # -------------------------------------------------
-      # 4️⃣ Commit the updated index.html (if changed)
-      # ----------------------------------------
-      - name: Commit changes
-        env:
-          GIT_AUTHOR_NAME: forgejo-actions
-          GIT_AUTHOR_EMAIL: actions@codeberg.org
-          GIT_COMMITTER_NAME: forgejo-actions
-          GIT_COMMITTER_EMAIL: actions@codeberg.org
-        run: |
-          git config --global user.name "$GIT_AUTHOR_NAME"
-          git config --global user.email "$GIT_AUTHOR_EMAIL"
+      - name: Upload inlined index.html as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: inlined-index
+          path: index.html
+          retention-days: 30
 
-          if git diff --quiet; then
-            echo "No changes detected – nothing to commit."
-          else
-            git add index.html
-            git commit -m "🤖 Inline external JS/CSS into index.html (Forgejo CI)"
-            git push
-          fi
+# ------------------------------------------------------------
+# Job 2 – Deploy (depends on `inline`)
+# ------------------------------------------------------------------
+  deploy:
+    needs: inline
+    runs-on: docker                 # same runner type works fine
+    steps:
+      # -------------------------------------------------------------
+      # 1️⃣ Pull the artifact produced by the previous job
+      # ----------------------------------------
+      - name: Download inlined index.html
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.inline.outputs.artifact-name }}
+      path: ./deploy
+
+      # -----------------------------------------------------
+      # 2️⃣ Prepare SSH (write the private key to a temporary file)
+      # -------------------------------------------------------------
+      - name: Set up SSH key
+        id: ssh-key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Optional: add the host to known_hosts to avoid interactive prompts
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+
+      # ------------------------------------------------------
+      # 3️⃣ Deploy with rsync (you can replace this with scp, sftp, etc.)
+      # -------------------------------------------------------------
+      - name: Deploy to remote server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          REMOTE_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          rsync -avz -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            ./deploy/index.html "${USER}@${HOST}:${REMOTE_PATH}"
+
+      # ------------------------------------------
+      # 4️⃣ (Optional) Clean up the temporary key
+      # -------------------------------------------------------------
+      - name: Remove temporary SSH key
+        if: always()
+        run: rm -rf ~/.ssh
