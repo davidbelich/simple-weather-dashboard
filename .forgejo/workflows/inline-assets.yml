@@ -16,7 +16,7 @@ on:
 # -------------------------------------------------
 jobs:
   inline_and_deploy:
-    runs-on: self-hosted          # or the label of your Forgejo runner
+    runs-on: codeberg-tiny          # or the label of your Forgejo runner
     steps:
       # -------------------------------------------------
       # 1️⃣ Checkout repository (read-only)
