@@ -1,49 +1,31 @@
 name: Inline assets + Deploy to server
 
-# -------------------------------------------------
-# Triggers
-# -------------------------------------------------
 on:
   push:
     paths:
       - 'index.html'
       - '**/*.js'
       - '**/*.css'
-  workflow_dispatch: {}          # allow manual runs
+  workflow_dispatch: {}
 
-# -------------------------------------------------
-# Single job – inline then deploy
-# -------------------------------------------------
 jobs:
   inline_and_deploy:
-    runs-on: codeberg-tiny        # or your runner name
-    steps:
+    runs-on: codeberg-tiny
 
-      # -------------------------------------------------
-      # 1️⃣ Checkout repository (read-only)
-      # -------------------------------------------------
+    steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      # -------------------------------------------------
-      # 2️⃣ Set up Node.js
-      # -------------------------------------------------
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # -------------------------------------------------
-      # 3️⃣ Inline external JS/CSS into index.html
-      # -------------------------------------------------
       - name: Inline external assets
         run: node inline-assets.js
 
-      # -------------------------------------------------
-      # 4️⃣ Prepare SSH key
-      # -------------------------------------------------
       - name: Set up SSH key
         id: ssh-key
         run: |
@@ -52,33 +34,20 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
 
-      # -------------------------------------------------
-      # 5️⃣ Install rsync AND deploy
-      # -------------------------------------------------
-      - name: Deploy to remote server
+      - name: Deploy to remote server using SCP
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
           USER: ${{ secrets.DEPLOY_USER }}
           REMOTE_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
-          # Install rsync (works in act + containers)
-          if ! command -v rsync > /dev/null 2>&1; then
-            apt-get update && apt-get install -y rsync
-          fi
-
-          # Confirm index.html exists
           if [[ ! -f index.html ]]; then
             echo "❌ index.html not found!"
             exit 1
           fi
 
-          /usr/bin/rsync -avz \
-            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
             index.html "${USER}@${HOST}:${REMOTE_PATH}"
 
-      # -------------------------------------------------
-      # 6️⃣ Cleanup
-      # -------------------------------------------------
       - name: Remove temporary SSH key
         if: always()
         run: rm -rf ~/.ssh
