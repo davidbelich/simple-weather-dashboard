@@ -49,4 +49,4 @@ jobs:
           git push --mirror github --force
           git push --mirror gitlab --force
           # git push --quiet --force-with-lease gitlab  refs/heads/*:refs/heads/*
-          
+        continue-on-error: true   # ← the step is reported as “Succeeded” even if git returns non‑zero
