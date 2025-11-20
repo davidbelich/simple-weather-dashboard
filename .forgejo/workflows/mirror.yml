@@ -47,6 +47,6 @@ jobs:
         run: |
           # Push everything, force‑push only if needed (avoid rewriting history)
           git push --mirror github --force
-          # git push --mirror gitlab --force
-          git push --quiet --force-with-lease gitlab  refs/heads/*:refs/heads/*
+          git push --mirror gitlab --force
+          # git push --quiet --force-with-lease gitlab  refs/heads/*:refs/heads/*
           
