@@ -31,6 +31,7 @@
         document.getElementById('wind').innerHTML = `Wind: ${cur.wind_speed}mph`;
         document.getElementById('tomorrow').innerHTML = `Tomorrow: ${data.daily[1].summary}, ${Math.floor(data.daily[1].temp.min)}°F-${Math.floor(data.daily[1].temp.max)}°F`;
 
+        document.getElementById('raw').innerHTML = JSON.stringify(data, null, 2);
         /* ---- 3️⃣ Render 5‑day forecast ------------------------------- */
         // const forecastDiv = document.getElementById("forecast");
         // const days = data.daily.slice(1, 6); // next 5 days

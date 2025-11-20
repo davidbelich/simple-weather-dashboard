@@ -9,7 +9,7 @@
   --color-overlay-am: #linear-gradient(to bottom right, #e887b4, #5fa2a0);
 
   /* panal background + transparency */
-  --color-surface: #90caf9;
+  --color-surface: #90caf966;
   --color-text: #000000;
   --color-border: #000000;
   /* border */
@@ -34,7 +34,7 @@ html.night {
     --color-overlay-am: linear-gradient(to bottom right, #493548, #5fa2a0);
     --color-overlay-pm: linear-gradient(to bottom right, #4b4e6d, #664E65);
 
-    --color-surface: #493548;
+    --color-surface: #49354866;
     /* panal background + transparency */
     --color-text: #ffffff;
     /* text color */
@@ -110,7 +110,7 @@ html {
 
 body {
   font-family: 'Martian Mono', monospace;
-  padding: 4rem;
+  padding: 0rem 4rem;
   margin: 0;
   color: var(--color-text);
 }
@@ -141,15 +141,22 @@ svg {
   font-size: 100px;
 }
 
+.hidden {
+  display: none;
+}
+
 button {
   background: none;
   padding: 0.5rem;
   cursor: pointer;
   border: var(--color-border) solid 1px;
   border-radius: 32px;
-  position: relative;
+  /* position: relative;
   left: -23px;
-  top: -10px;
+  top: -10px; */
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
 }
 
 button img {
@@ -162,6 +169,10 @@ button svg {
 
 button:hover {
   background: var(--color-border);
+}
+
+button:hover svg {
+  stroke: var(--color-bg);
 }
 
 .block {
@@ -177,6 +188,16 @@ button:hover {
   border-left: var(--color-border) solid 1px;
   padding-top: 10px;
   padding-bottom: 10px;
+  background: var(--color-surface);
+  position: relative;
+}
+
+.details .overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
 }
 
 

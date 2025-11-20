@@ -43,3 +43,14 @@ function getSimpleCondition(raw, timeOfDay) {
         document.documentElement.className = 'night';
         return "night";
       }
+
+      document.addEventListener('click', function (event) {
+  // Check whether the click originated on an element with class "details"
+  if (event.target.closest('.details')) {
+    // Grab every .details element on the page
+    const allDetails = document.querySelectorAll('.details');
+
+    // Toggle the hidden class on each of them
+    allDetails.forEach(el => el.classList.toggle('hidden'));
+  }
+});
