@@ -21,18 +21,18 @@ workflow_dispatch: {}          # allow manual runs
 # -------------------------------------------------
 
 jobs:
-inline_and_deploy:
-runs-on: codeberg-tiny          # or the label of your Forgejo runner
-steps:
-# -------------------------------------------------
-# 1️⃣ Checkout repository (read-only)
-# -------------------------------------------------
-- name: Checkout repository
-uses: actions/checkout@v4
-with:
-persist-credentials: false
+  inline_and_deploy:
+  runs-on: codeberg-tiny          # or the label of your Forgejo runner
+  steps:
+  # -------------------------------------------------
+  # 1️⃣ Checkout repository (read-only)
+  # -------------------------------------------------
+  - name: Checkout repository
+  uses: actions/checkout@v4
+  with:
+  persist-credentials: false
 
-```
+
   # -------------------------------------------------
   # 2️⃣ Set up Node.js
   # -------------------------------------------------
