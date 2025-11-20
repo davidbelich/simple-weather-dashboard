@@ -46,5 +46,5 @@ jobs:
       - name: Push to GitHub & GitLab
         run: |
           # Push everything, force‑push only if needed (avoid rewriting history)
-          git push --mirror github
-          git push --mirror gitlab
+          git push --mirror github --force
+          git push --mirror gitlab --force
