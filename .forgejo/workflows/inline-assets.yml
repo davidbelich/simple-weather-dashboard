@@ -16,7 +16,7 @@ on:
 # -------------------------------------------------
 jobs:
   inline_and_deploy:
-    runs-on: codeberg-tiny
+    runs-on: codeberg-small
     steps:
       # -------------------------------------------------
       # 1️⃣ Checkout repository
