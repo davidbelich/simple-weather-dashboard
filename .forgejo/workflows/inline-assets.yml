@@ -12,7 +12,7 @@ on:
       - '**/*.css'
   workflow_dispatch: {}          # allow manual runs
 
-# -------------------------------------------
+# -------------------------------------------------
 # Job 1 – Inline assets (produces an artifact)
 # -----------------------------------------
 jobs:
@@ -42,7 +42,7 @@ jobs:
           path: index.html
           retention-days: 30
 
-# ------------------------------------------
+# -------------------------------------------------
 # Job 2 – Deploy (depends on `inline`)
 # -------------------------------------------------
   deploy:
@@ -55,12 +55,12 @@ jobs:
       - name: Download inlined index.html
         uses: actions/download-artifact@v4
         with:
-        name: ${{ needs.inline.outputs.artifact-name }}
-        path: ./deploy
+          name: ${{ needs.inline.outputs.artifact-name }}
+          path: ./deploy
 
       # -----------------------------------------
       # 2️⃣ Prepare SSH (write the private key to a temporary file)
-      # ----------------------------------------
+      # -------------------------------------------------
       - name: Set up SSH key
         id: ssh-key
         run: |
@@ -70,12 +70,12 @@ jobs:
           # Add the host to known_hosts to avoid interactive prompts
           ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
 
-      # ----------------------------------------
-      # 3️⃣ Deploy with rsync (you can replace this with scp, sftp, etc.)
-      # ----------------------------------------
+      # -------------------------------------------------
+      # 3️⃣ Deploy with rsync (replace with scp/sftp if you prefer)
+      # ------------------------------------------
       - name: Deploy to remote server
         env:
-          HOST: ${{ secrets.DEPLOY_HOST }}
+     HOST: ${{ secrets.DEPLOY_HOST }}
           USER: ${{ secrets.DEPLOY_USER }}
           REMOTE_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
@@ -83,8 +83,8 @@ jobs:
             ./deploy/index.html "${USER}@${HOST}:${REMOTE_PATH}"
 
       # -----------------------------------------
-      # 4️⃣ (Optional) Clean up the temporary key
-      # ------------------------------------------
+      # 4️⃣ (Optional) Clean up the temporary SSH key
+      # -------------------------------------------------
       - name: Remove temporary SSH key
         if: always()
         run: rm -rf ~/.ssh
