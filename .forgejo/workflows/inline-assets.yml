@@ -16,7 +16,7 @@ on:
 # -------------------------------------------------
 jobs:
   inline_and_deploy:
-    runs-on: codeberg-tiny          # change to your runner label
+    runs-on: self-hosted          # or the label of your Forgejo runner
     steps:
       # -------------------------------------------------
       # 1️⃣ Checkout repository (read-only)
@@ -41,7 +41,13 @@ jobs:
         run: node inline-assets.js
 
       # -------------------------------------------------
-      # 4️⃣ Prepare SSH key
+      # 4️⃣ Ensure rsync is installed (Debian/Ubuntu)
+      # -------------------------------------------------
+      - name: Install rsync
+        run: sudo apt-get update && sudo apt-get install -y rsync
+
+      # -------------------------------------------------
+      # 5️⃣ Prepare SSH key
       # -------------------------------------------------
       - name: Set up SSH key
         id: ssh-key
@@ -52,7 +58,7 @@ jobs:
           ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
 
       # -------------------------------------------------
-      # 5️⃣ Deploy with rsync
+      # 6️⃣ Deploy with rsync
       # -------------------------------------------------
       - name: Deploy to remote server
         env:
@@ -69,7 +75,7 @@ jobs:
             index.html "${USER}@${HOST}:${REMOTE_PATH}"
 
       # -------------------------------------------------
-      # 6️⃣ Cleanup
+      # 7️⃣ Cleanup
       # -------------------------------------------------
       - name: Remove temporary SSH key
         if: always()
