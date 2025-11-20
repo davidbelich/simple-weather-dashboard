@@ -184,10 +184,8 @@ button:hover svg {
 
 .details {
   margin-top: 5rem;
-  padding-left: 1rem;
   border-left: var(--color-border) solid 1px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding: 10px 1rem;
   background: var(--color-surface);
   position: relative;
 }
