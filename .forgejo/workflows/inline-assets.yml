@@ -9,17 +9,18 @@ on:
       - 'index.html'
       - '**/*.js'
       - '**/*.css'
-  workflow_dispatch: {}
+  workflow_dispatch: {}          # allow manual runs
 
 # -------------------------------------------------
 # Single job – inline then deploy
 # -------------------------------------------------
 jobs:
   inline_and_deploy:
-    runs-on: codeberg-medium
+    runs-on: codeberg-tiny        # or your runner name
     steps:
+
       # -------------------------------------------------
-      # 1️⃣ Checkout repository
+      # 1️⃣ Checkout repository (read-only)
       # -------------------------------------------------
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -60,16 +61,19 @@ jobs:
           USER: ${{ secrets.DEPLOY_USER }}
           REMOTE_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
+          # Install rsync (works in act + containers)
           if ! command -v rsync > /dev/null 2>&1; then
-            sudo apt-get update && sudo apt-get install -y rsync
+            apt-get update && apt-get install -y rsync
           fi
 
+          # Confirm index.html exists
           if [[ ! -f index.html ]]; then
             echo "❌ index.html not found!"
             exit 1
           fi
 
-          rsync -avz -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+          /usr/bin/rsync -avz \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
             index.html "${USER}@${HOST}:${REMOTE_PATH}"
 
       # -------------------------------------------------
