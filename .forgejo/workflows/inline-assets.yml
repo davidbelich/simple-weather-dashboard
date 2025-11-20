@@ -12,7 +12,7 @@ on:
 
 jobs:
   inline:
-    runs-on: docker   # or the label of your self‑hosted runner
+    runs-on: codeberg-tiny   # or the label of your self‑hosted runner
 
     steps:
       # ----------------------------------------------
