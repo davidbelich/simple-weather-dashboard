@@ -16,7 +16,7 @@ on:
 # -------------------------------------------------
 jobs:
   inline_and_deploy:
-    runs-on: self-hosted          # change to your runner label
+    runs-on: codeberg-tiny          # change to your runner label
     steps:
       # -------------------------------------------------
       # 1️⃣ Checkout repository (read-only)
