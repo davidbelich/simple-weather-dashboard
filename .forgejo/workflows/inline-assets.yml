@@ -1,20 +1,20 @@
 # .forgejo/workflows/inline-deploy.yml
 name: Inline assets + Deploy to server
 
-# ------------------------------------------------------------------
+# -------------------------------------------------
 # Triggers
-# -------------------------------------------------------------
+# -------------------------------------------------
 on:
   push:
     paths:
       - 'index.html'
       - '**/*.js'
       - '**/*.css'
-  workflow_dispatch: {}          # manual runs
+  workflow_dispatch: {}          # allow manual runs
 
-# -------------------------------------------------------------
-# Job 1 – Inline assets (same as before)
-# ---------------------------------------------------------
+# -------------------------------------------
+# Job 1 – Inline assets (produces an artifact)
+# -----------------------------------------
 jobs:
   inline:
     runs-on: docker                 # or your self‑hosted runner label
@@ -42,37 +42,37 @@ jobs:
           path: index.html
           retention-days: 30
 
-# ------------------------------------------------------------
+# ------------------------------------------
 # Job 2 – Deploy (depends on `inline`)
-# ------------------------------------------------------------------
+# -------------------------------------------------
   deploy:
     needs: inline
     runs-on: docker                 # same runner type works fine
     steps:
-      # -------------------------------------------------------------
+      # -------------------------------------------------
       # 1️⃣ Pull the artifact produced by the previous job
-      # ----------------------------------------
+      # -------------------------------------------------
       - name: Download inlined index.html
         uses: actions/download-artifact@v4
         with:
-          name: ${{ needs.inline.outputs.artifact-name }}
-      path: ./deploy
+        name: ${{ needs.inline.outputs.artifact-name }}
+        path: ./deploy
 
-      # -----------------------------------------------------
+      # -----------------------------------------
       # 2️⃣ Prepare SSH (write the private key to a temporary file)
-      # -------------------------------------------------------------
+      # ----------------------------------------
       - name: Set up SSH key
         id: ssh-key
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          # Optional: add the host to known_hosts to avoid interactive prompts
+          # Add the host to known_hosts to avoid interactive prompts
           ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
 
-      # ------------------------------------------------------
+      # ----------------------------------------
       # 3️⃣ Deploy with rsync (you can replace this with scp, sftp, etc.)
-      # -------------------------------------------------------------
+      # ----------------------------------------
       - name: Deploy to remote server
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
@@ -82,9 +82,9 @@ jobs:
           rsync -avz -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
             ./deploy/index.html "${USER}@${HOST}:${REMOTE_PATH}"
 
-      # ------------------------------------------
+      # -----------------------------------------
       # 4️⃣ (Optional) Clean up the temporary key
-      # -------------------------------------------------------------
+      # ------------------------------------------
       - name: Remove temporary SSH key
         if: always()
         run: rm -rf ~/.ssh
