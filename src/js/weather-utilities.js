@@ -44,13 +44,34 @@ function getSimpleCondition(raw, timeOfDay) {
         return "night";
       }
 
+      function formatTimestamp(ts) {
+        // Detect whether the input is in seconds (common for many APIs) or milliseconds.
+        const ms = ts < 1e12 ? ts * 1000 : ts;   // 1e12 ≈  Sat Sep 09 2001 01:46:40 GMT+0000 (ms)
+      
+        const date = new Date(ms);
+      
+        // Get hour in 12‑hour clock and minutes.
+        let hours   = date.getHours();    // 0‑23
+        const minutes = date.getMinutes();
+      
+        const ampm = hours >= 12 ? 'pm' : 'am';
+        hours = hours % 12;
+        hours = hours ? hours : 12;             // the hour “0” should be “12”
+      
+        // Pad minutes with a leading zero if needed.
+        const minuteStr = minutes.toString().padStart(2, '0');
+      
+        return `${hours}:${minuteStr}${ampm}`;
+      }
+
       document.addEventListener('click', function (event) {
   // Check whether the click originated on an element with class "details"
   if (event.target.closest('.details')) {
+    event.target.closest('.details').classList.toggle('minimized');
     // Grab every .details element on the page
-    const allDetails = document.querySelectorAll('.details');
+   // const allDetails = document.querySelectorAll('.details');
 
     // Toggle the hidden class on each of them
-    allDetails.forEach(el => el.classList.toggle('hidden'));
+   // allDetails.forEach(el => el.classList.toggle('hidden'));
   }
 });

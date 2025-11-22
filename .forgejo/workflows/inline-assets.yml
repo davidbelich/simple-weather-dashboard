@@ -11,6 +11,8 @@ on:
 jobs:
   inline_and_deploy:
     runs-on: codeberg-tiny
+    env:
+      OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
 
     steps:
       - name: Checkout repository

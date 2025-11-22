@@ -9,7 +9,7 @@
   --color-overlay-am: #linear-gradient(to bottom right, #e887b4, #5fa2a0);
 
   /* panal background + transparency */
-  --color-surface: #90caf966;
+  --color-surface: #90caf9;
   --color-text: #000000;
   --color-border: #000000;
   /* border */
@@ -34,7 +34,7 @@ html.night {
     --color-overlay-am: linear-gradient(to bottom right, #493548, #5fa2a0);
     --color-overlay-pm: linear-gradient(to bottom right, #4b4e6d, #664E65);
 
-    --color-surface: #49354866;
+    --color-surface: #493548;
     /* panal background + transparency */
     --color-text: #ffffff;
     /* text color */
@@ -142,11 +142,26 @@ svg {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
+}
+
+.button-hug {
+  background: var(--color-surface);
+  padding: 0.5rem;
+  cursor: pointer;
+  /* border: var(--color-surface) solid 5px; */
+  border-radius: 32px;
+  /* position: relative;
+  left: -23px;
+  top: -10px; */
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
 }
 
 button {
-  background: none;
+  background: var(--color-surface);
   padding: 0.5rem;
   cursor: pointer;
   border: var(--color-border) solid 1px;
@@ -157,6 +172,7 @@ button {
   position: fixed;
   left: 10px;
   bottom: 10px;
+  z-index: 5;
 }
 
 button img {
@@ -171,8 +187,9 @@ button:hover {
   background: var(--color-border);
 }
 
-button:hover svg {
+button:hover svg path {
   stroke: var(--color-bg);
+  fill: var(--color-bg);
 }
 
 .block {
@@ -183,11 +200,18 @@ button:hover svg {
 }
 
 .details {
-  margin-top: 5rem;
+  margin-top: 3rem;
   border-left: var(--color-border) solid 1px;
-  padding: 10px 1rem;
+  border-right: var(--color-border) solid 1px;
+  border-top: var(--color-border) solid 1px;
+z-index: 1;
+  padding: 10px 1rem 3rem;
   background: var(--color-surface);
-  position: relative;
+  /* position: relative; */
+  max-width: 225px;
+  position: fixed;
+  left: 10px;
+  bottom: 20px;
 }
 
 .details .overlay {
@@ -198,8 +222,42 @@ button:hover svg {
   bottom: 0;
 }
 
+.details.minimized {
+  max-width: 16px !important;
 
+}
 
+.details.minimized .block {
+  display: none !important;
+}
+
+.details .row {
+  display: flex;flex-direction: row;flex-wrap: nowrap;
+}
+
+.details .row.date {
+  margin: 1rem 0;
+}
+
+.details .row .icon {
+  width: 36px;line-height: 2;
+        /* margin-left: 20px;  */
+}
+
+.details .row .icon svg {
+  fill: var(--color-text);
+  width: 1.15rem;
+  top: 4px;
+  position: relative;
+}
+
+/* .details .columns-wrapper .column-text {
+  line-height: 3rem;
+}
+
+.details .columns-wrapper .column-text .date {
+margin-bottom: 1rem;
+} */
 /* body.morning #background {
       background: linear-gradient(to bottom right, #e887b4, #5fa2a0);
     }

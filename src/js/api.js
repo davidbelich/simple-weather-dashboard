@@ -26,10 +26,17 @@
         document.getElementById('current-conditions').src=iconUrl;
         document.getElementById('current-temp').innerHTML = `${Math.floor(cur.temp)}°F`;
         document.getElementById('feels-temp').innerHTML = `(${cur.weather[0].main}, feels like ${Math.floor(cur.feels_like)}°F)`;
-        document.getElementById('today').innerHTML = `Today: ${Math.floor(daily.temp.min)}°F - ${Math.floor(daily.temp.max)}°F`;
-        document.getElementById('humidity').innerHTML = `Humidity: ${cur.humidity}%`;
-        document.getElementById('wind').innerHTML = `Wind: ${cur.wind_speed}mph`;
-        document.getElementById('tomorrow').innerHTML = `Tomorrow: ${data.daily[1].summary}, ${Math.floor(data.daily[1].temp.min)}°F-${Math.floor(data.daily[1].temp.max)}°F`;
+        document.getElementById('today').innerHTML = `${Math.floor(daily.temp.min)}°F - ${Math.floor(daily.temp.max)}°F`;
+        document.getElementById('humidity').innerHTML = `${cur.humidity}%`;
+        document.getElementById('wind').innerHTML = `${Math.floor(cur.wind_speed)}mph`;
+        document.getElementById('uvi').innerHTML = `${cur.uvi}`;
+        document.getElementById('sunrise').innerHTML = `${formatTimestamp(cur.sunrise)}`;
+        document.getElementById('sunset').innerHTML = `${formatTimestamp(cur.sunset)}`;
+
+        if (cur.uvi == 0){
+          document.getElementById('uvi-wrapper').classList.add('hidden');
+        }
+        //document.getElementById('tomorrow').innerHTML = `Tomorrow: ${data.daily[1].summary}, ${Math.floor(data.daily[1].temp.min)}°F-${Math.floor(data.daily[1].temp.max)}°F`;
 
         document.getElementById('raw').innerHTML = JSON.stringify(data, null, 2);
         /* ---- 3️⃣ Render 5‑day forecast ------------------------------- */

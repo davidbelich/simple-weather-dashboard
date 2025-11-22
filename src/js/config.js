@@ -1,7 +1,14 @@
 /* weather.js ----------------------------------------------------------- */
+
+    const LOCAL = window.location.protocol == 'file:';
+
     /* Replace these values with your own location (lat/lon) and API key.   */
     const LAT = REMOVED_LAT;          // Example: New York City latitude
     const LON = REMOVED_LON;         // Example: New York City longitude
+    
+    if (LOCAL) {
+      
+    }
     REMOVED_API_KEY;
 
     /* Build the request URL – we ask for current + 5‑day daily data. weather/onecall      */
