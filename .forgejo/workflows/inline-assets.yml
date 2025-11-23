@@ -15,72 +15,61 @@ jobs:
       API_KEY: ${{ secrets.API_KEY }}
 
     steps:
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       # 1️⃣ Checkout repository
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       - name: Checkout repository
-       uses: actions/checkout@v4
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      # ----------------------------------------------------------
+      # --------------------------------------------------------------
       # 2️⃣ Set up Node.js
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       # 3️⃣ Inline external assets
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       - name: Inline external assets
         run: node inline-assets.js
 
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       # 4️⃣ Inject API key into src/js/env.js
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       - name: Inject API key into src/js/env.js
         env:
-          API_KEY: ${{ secrets.API_KEY }}   # make the secret available here
+          API_KEY: ${{ secrets.API_KEY }}
         run: |
-          # Fail fast if the secret is missing (helps catch mis‑configurations)
+          # Abort if the secret is missing
           if [ -z "$API_KEY" ]; then
             echo "❌ API_KEY secret is not set!"
             exit 1
           fi
 
-          # Path to the file we want to edit
           TARGET_FILE="src/js/env.js"
 
-          # Verify the file exists before trying to edit it
+          # Verify the target exists
           if [ ! -f "$TARGET_FILE" ]; then
             echo "❌ Target file $TARGET_FILE not found!"
             exit 1
           fi
 
-          # Show the line before replacement (useful for debugging)
           echo "🔎 Before replacement:"
           grep -E "API_KEY_FALLBACK\s*=\s*''" "$TARGET_FILE" || true
 
-          # -------------------------------------------------------------
-          # Perform the substitution:
-          #
-          #   API_KEY_FALLBACK = ''   →   API_KEY_FALLBACK = '<secret>'
-          #
-          # We use double‑quotes around the replacement so that any
-          # characters in the secret (including slashes) are handled safely.
-          # The delimiter `|` is chosen because it rarely appears in a key.
-          # -------------------------------------------------------------
+          # Replace the placeholder with the real secret
           sed -i "s|API_KEY_FALLBACK\s*=\s*''|API_KEY_FALLBACK = '$API_KEY'|" "$TARGET_FILE"
 
-          # Show the line after replacement (debug output)
           echo "✅ After replacement:"
           grep -E "API_KEY_FALLBACK\s*=" "$TARGET_FILE"
 
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       # 5️⃣ Set up SSH key
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       - name: Set up SSH key
         id: ssh-key
         run: |
@@ -89,9 +78,9 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
 
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       # 6️⃣ Deploy to remote server using SCP
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       - name: Deploy to remote server using SCP
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
@@ -106,9 +95,9 @@ jobs:
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
             index.html "${USER}@${HOST}:${REMOTE_PATH}"
 
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       # 7️⃣ Clean up SSH key (always runs)
-      # ----------------------------------------------------------------------
+      # --------------------------------------------------------------
       - name: Remove temporary SSH key
         if: always()
         run: rm -rf ~/.ssh
