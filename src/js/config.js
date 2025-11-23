@@ -100,3 +100,8 @@
     //     Drizzle: ["#aedff7", "#64b5f6"],
     //     Thunderstorm: ["#ffa726", "#fb8c00"]    // orange‑red
     //   };
+
+
+const DIRECTIONS = ["N","NNE","NE","ENE","E","ESE","SE","SSE",
+
+              "S","SSW","SW","WSW","W","WNW","NW","NNW"]

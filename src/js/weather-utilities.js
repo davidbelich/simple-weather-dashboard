@@ -20,6 +20,11 @@ function getSimpleCondition(raw, timeOfDay) {
     return "cloudy";
   }
 
+  function calculateWindDeg(degrees){
+    direction_index = Math.floor((degrees + 11.25) / 22.5) % 16
+    return DIRECTIONS[direction_index];
+  }
+
       /* ==== HELPERS ======================================================= */
       function formatDate(ts) {
         const d = new Date(ts * 1000);
@@ -64,14 +69,14 @@ function getSimpleCondition(raw, timeOfDay) {
         return `${hours}:${minuteStr}${ampm}`;
       }
 
-      document.addEventListener('click', function (event) {
-  // Check whether the click originated on an element with class "details"
-  if (event.target.closest('.details')) {
-    event.target.closest('.details').classList.toggle('minimized');
-    // Grab every .details element on the page
-   // const allDetails = document.querySelectorAll('.details');
+//       document.addEventListener('click', function (event) {
+//   // Check whether the click originated on an element with class "details"
+//   if (event.target.closest('.details')) {
+//     event.target.closest('.details').classList.toggle('minimized');
+//     // Grab every .details element on the page
+//    // const allDetails = document.querySelectorAll('.details');
 
-    // Toggle the hidden class on each of them
-   // allDetails.forEach(el => el.classList.toggle('hidden'));
-  }
-});
+//     // Toggle the hidden class on each of them
+//    // allDetails.forEach(el => el.classList.toggle('hidden'));
+//   }
+// });

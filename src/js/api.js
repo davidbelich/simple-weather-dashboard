@@ -15,6 +15,7 @@
         const simpleCondition = getSimpleCondition(condition, timeOfDay);
         const iconCode = cur.weather[0].icon;   // e.g. "01n"
         document.body.classList.add(condition.toLowerCase());
+        document.body.classList.add(timeOfDay);
 
         // Build the URL – the “4x” suffix gives a 4x‑resolution PNG (good for retina screens)
         const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@4x.png`;
@@ -28,7 +29,7 @@
         document.getElementById('feels-temp').innerHTML = `(${cur.weather[0].main}, feels like ${Math.floor(cur.feels_like)}°F)`;
         document.getElementById('today').innerHTML = `${Math.floor(daily.temp.min)}°F - ${Math.floor(daily.temp.max)}°F`;
         document.getElementById('humidity').innerHTML = `${cur.humidity}%`;
-        document.getElementById('wind').innerHTML = `${Math.floor(cur.wind_speed)}mph`;
+        document.getElementById('wind').innerHTML = `${Math.floor(cur.wind_speed)}mph ${calculateWindDeg(cur.wind_deg)}`;
         document.getElementById('uvi').innerHTML = `${cur.uvi}`;
         document.getElementById('sunrise').innerHTML = `${formatTimestamp(cur.sunrise)}`;
         document.getElementById('sunset').innerHTML = `${formatTimestamp(cur.sunset)}`;
@@ -36,7 +37,7 @@
         if (cur.uvi == 0){
           document.getElementById('uvi-wrapper').classList.add('hidden');
         }
-        //document.getElementById('tomorrow').innerHTML = `Tomorrow: ${data.daily[1].summary}, ${Math.floor(data.daily[1].temp.min)}°F-${Math.floor(data.daily[1].temp.max)}°F`;
+        document.getElementById('tomorrow').innerHTML = `${data.daily[1].summary}, ${Math.floor(data.daily[1].temp.min)}°F-${Math.floor(data.daily[1].temp.max)}°F`;
 
         document.getElementById('raw').innerHTML = JSON.stringify(data, null, 2);
         /* ---- 3️⃣ Render 5‑day forecast ------------------------------- */

@@ -201,17 +201,20 @@ button:hover svg path {
 
 .details {
   margin-top: 3rem;
-  border-left: var(--color-border) solid 1px;
-  border-right: var(--color-border) solid 1px;
-  border-top: var(--color-border) solid 1px;
+  border: var(--color-border) solid 1px;
 z-index: 1;
   padding: 10px 1rem 3rem;
   background: var(--color-surface);
   /* position: relative; */
-  max-width: 225px;
+  /* //max-width: 225px; */
+  width: 87%;
   position: fixed;
   left: 10px;
   bottom: 20px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: start;
 }
 
 .details .overlay {
@@ -232,7 +235,7 @@ z-index: 1;
 }
 
 .details .row {
-  display: flex;flex-direction: row;flex-wrap: nowrap;
+  display: flex;flex-direction: row;flex-wrap: nowrap;width: 33%;
 }
 
 .details .row.date {
@@ -241,6 +244,7 @@ z-index: 1;
 
 .details .row .icon {
   width: 36px;line-height: 2;
+  min-width: 36px;
         /* margin-left: 20px;  */
 }
 
@@ -249,6 +253,22 @@ z-index: 1;
   width: 1.15rem;
   top: 4px;
   position: relative;
+}
+
+.flex-50 {
+  width: 50% !important;
+}
+
+.flex-25 {
+  width: 25% !important;
+}
+
+.flex-100 {
+  width: 100% !important;
+}
+
+.forcast {
+  margin-top:2rem;
 }
 
 /* .details .columns-wrapper .column-text {
