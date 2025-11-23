@@ -205,6 +205,7 @@ button:hover svg path {
   justify-content: start;
   left: 10px;
   margin-top: 3rem;
+  max-width: 450px;
   padding: 10px 1rem 3rem;
   position: fixed;
   width: 87%;
