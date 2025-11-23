@@ -29,56 +29,56 @@
 
 /* PAINT THE BODY BACKGROUND TOO? OR NM maybe*/
 html.night {
-    /* neutrals */
-    --color-bg: linear-gradient(to bottom right, #493548, #4b4e6d);
-    --color-overlay-am: linear-gradient(to bottom right, #493548, #5fa2a0);
-    --color-overlay-pm: linear-gradient(to bottom right, #4b4e6d, #664E65);
+  /* neutrals */
+  --color-bg: linear-gradient(to bottom right, #493548, #4b4e6d);
+  --color-overlay-am: linear-gradient(to bottom right, #493548, #5fa2a0);
+  --color-overlay-pm: linear-gradient(to bottom right, #4b4e6d, #664E65);
 
-    --color-surface: #493548;
-    /* panal background + transparency */
-    --color-text: #ffffff;
-    /* text color */
-    --color-border: #ffffff;
-    /* border */
+  --color-surface: #493548;
+  /* panal background + transparency */
+  --color-text: #ffffff;
+  /* text color */
+  --color-border: #ffffff;
+  /* border */
 
-    /* accent */
-    --color-primary: #4b4e6d;
-    /* primary, button bkgd maybe? */
-    --color-primary-fg: #ffffff;
-    /* i.e. the button/svg fill */
+  /* accent */
+  --color-primary: #4b4e6d;
+  /* primary, button bkgd maybe? */
+  --color-primary-fg: #ffffff;
+  /* i.e. the button/svg fill */
 
-    /* elevation/shadow */
-    --shadow-elev-1: 0 0 2px #ffffff;
+  /* elevation/shadow */
+  --shadow-elev-1: 0 0 2px #ffffff;
 
-    /* misc */
-    --canvas-opacity: 70%;
+  /* misc */
+  --canvas-opacity: 70%;
 }
 
 #background {
   background: var(--color-bg);
-  width: 100%;
-  height: 100%;
-  position: fixed;
-  top: 0;
   bottom: 0;
+  height: 100%;
   left: 0;
-  right: 0;
   pointer-events: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 100%;
   z-index: 10;
 }
 
 #background-overlay {
   background: none;
-  width: 100%;
-  height: 100%;
-  position: fixed;
-  top: 0;
   bottom: 0;
+  height: 100%;
   left: 0;
-  right: 0;
-  pointer-events: none;
-  z-index: 20;
   opacity: 20%;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 100%;
+  z-index: 20;
 }
 
 .morning #background-overlay {
@@ -90,17 +90,17 @@ html.night {
 }
 
 canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
   bottom: 0;
+  display: block;
+  height: 100%;
   left: 0;
-  right: 0;
   mix-blend-mode: difference;
-  pointer-events: none;
   opacity: var(--canvas-opacity);
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
   z-index: 30;
 }
 
@@ -109,10 +109,10 @@ html {
 }
 
 body {
-  font-family: 'Martian Mono', monospace;
-  padding: 0rem 4rem;
-  margin: 0;
   color: var(--color-text);
+  font-family: 'Martian Mono', monospace;
+  margin: 0;
+  padding: 0rem 4rem;
 }
 
 svg {
@@ -136,9 +136,9 @@ svg {
 }
 
 .weather .current-temp {
-  font-weight: 800;
   display: block;
   font-size: 100px;
+  font-weight: 800;
 }
 
 .hidden {
@@ -147,31 +147,27 @@ svg {
 
 .button-hug {
   background: var(--color-surface);
-  padding: 0.5rem;
-  cursor: pointer;
-  /* border: var(--color-surface) solid 5px; */
   border-radius: 32px;
-  /* position: relative;
-  left: -23px;
-  top: -10px; */
+  border: none;
+  bottom: 7px;
+  cursor: pointer;
+  height: 60px;
+  left: 5px;
+  padding: 0.5rem;
   position: fixed;
-  left: 10px;
-  bottom: 10px;
+  width: 60px;
   z-index: 3;
 }
 
 button {
   background: var(--color-surface);
-  padding: 0.5rem;
-  cursor: pointer;
-  border: var(--color-border) solid 1px;
   border-radius: 32px;
-  /* position: relative;
-  left: -23px;
-  top: -10px; */
-  position: fixed;
-  left: 10px;
+  border: var(--color-border) solid 1px;
   bottom: 10px;
+  cursor: pointer;
+  left: 10px;
+  padding: 0.5rem;
+  position: fixed;
   z-index: 5;
 }
 
@@ -188,41 +184,39 @@ button:hover {
 }
 
 button:hover svg path {
-  stroke: var(--color-bg);
   fill: var(--color-bg);
+  stroke: var(--color-bg);
 }
 
 .block {
-  line-height: 1.5rem;
   display: block;
   font-size: 14px;
+  line-height: 1.5rem;
   margin: 0.5rem 0;
 }
 
 .details {
-  margin-top: 3rem;
-  border: var(--color-border) solid 1px;
-z-index: 1;
-  padding: 10px 1rem 3rem;
   background: var(--color-surface);
-  /* position: relative; */
-  /* //max-width: 225px; */
-  width: 87%;
-  position: fixed;
-  left: 10px;
+  border: var(--color-border) solid 1px;
   bottom: 20px;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: start;
+  left: 10px;
+  margin-top: 3rem;
+  padding: 10px 1rem 3rem;
+  position: fixed;
+  width: 87%;
+  z-index: 1;
 }
 
 .details .overlay {
-  position: absolute;
+  bottom: 0;
   left: 0;
+  position: absolute;
   right: 0;
   top: 0;
-  bottom: 0;
 }
 
 .details.minimized {
@@ -235,7 +229,10 @@ z-index: 1;
 }
 
 .details .row {
-  display: flex;flex-direction: row;flex-wrap: nowrap;width: 33%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: 33%;
 }
 
 .details .row.date {
@@ -243,16 +240,16 @@ z-index: 1;
 }
 
 .details .row .icon {
-  width: 36px;line-height: 2;
+  line-height: 2;
   min-width: 36px;
-        /* margin-left: 20px;  */
+  width: 36px;
 }
 
 .details .row .icon svg {
   fill: var(--color-text);
-  width: 1.15rem;
-  top: 4px;
   position: relative;
+  top: 4px;
+  width: 1.15rem;
 }
 
 .flex-50 {
@@ -268,16 +265,9 @@ z-index: 1;
 }
 
 .forcast {
-  margin-top:2rem;
+  margin-top: 2rem;
 }
 
-/* .details .columns-wrapper .column-text {
-  line-height: 3rem;
-}
-
-.details .columns-wrapper .column-text .date {
-margin-bottom: 1rem;
-} */
 /* body.morning #background {
       background: linear-gradient(to bottom right, #e887b4, #5fa2a0);
     }
