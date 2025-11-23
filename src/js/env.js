@@ -75,7 +75,7 @@ function setApiKey(key){
     /* Simple gear SVG (inline) */
     #app-settings-btn svg {
       width: 100%;
-      fill: currentColor;
+      fill: #fff;
     }
 
     /* Modal overlay */
