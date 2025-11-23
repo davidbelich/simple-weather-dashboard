@@ -9,7 +9,7 @@ const LON = REMOVED_LON;         // Example: New York City longitude
 if (LOCAL) {
 
 }
-REMOVED_API_KEY;
+const API_KEY = getApiKey();
 
 /* Build the request URL – we ask for current + 5‑day daily data. weather/onecall      */
 const url = `https://api.openweathermap.org/data/3.0/onecall?lat=${LAT}&lon=${LON}&units=imperial&appid=${API_KEY}`;

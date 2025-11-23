@@ -16,6 +16,7 @@ fetch(url)
     const iconCode = cur.weather[0].icon;   // e.g. "01n"
     document.body.classList.add(condition.toLowerCase());
     document.body.classList.add(timeOfDay);
+    document.body.classList.add(simpleCondition);
 
     // Build the URL – the “4x” suffix gives a 4x‑resolution PNG (good for retina screens)
     const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@4x.png`;
