@@ -1,4 +1,4 @@
-const API_KEY_FALLBACK = "c7720d394a7f1830f44e5e44e17cc14e"; // these remain in local storage, until building prod assets
+const API_KEY_FALLBACK = ''; // these remain in local storage, until building prod assets
 const API_HOST_FALLBACK = '';
 
 function getApiKey(){
