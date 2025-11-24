@@ -15,7 +15,7 @@
     Object.assign(container.style, {
         position: 'fixed',
         top: '10px',
-        right: '55px',
+        right: '53px',
        width: '40px',
         height: '40px',
         cursor: 'pointer',
@@ -27,8 +27,14 @@
     // The SVG is inline so there are no external assets.
     container.innerHTML = `
         <svg viewBox="0 0 24 24" fill="#fff" xmlns="http://ww.w3.org/2000/svg">
+            <g transform="translate(0,0) scale(1.6)">
+        <path d="m3 1c-1.108 0-2 0.892-2 2v10c0 1.108 0.892 2 2 2h10c1.108 0 2-0.892 2-2v-10c0-1.108-0.892-2-2-2zm0 1h10c0.554 0 1 0.446 1 1v10c0 0.554-0.446 1-1 1h-10c-0.554 0-1-0.446-1-1v-10c0-0.554 0.446-1 1-1z" fill="#2e3440" stroke-linecap="round" stroke-width="0.1px"/>
+</g>
+    <g transform="translate(4,4) scale(0.75)">
+
             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
-        </svg>
+       </g>
+            </svg>
     `;
 
     // ----- 3️⃣ Append the widget to the document body -----
