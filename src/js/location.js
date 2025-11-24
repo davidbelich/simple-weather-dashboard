@@ -15,7 +15,7 @@
     Object.assign(container.style, {
         position: 'fixed',
         top: '10px',
-        right: '45px',
+        right: '55px',
        width: '40px',
         height: '40px',
         cursor: 'pointer',

@@ -119,6 +119,10 @@ svg {
   width: 32px;
 }
 
+.night path {
+  fill: white !important;
+}
+
 .container {
   position: relative;
   z-index: 40;
@@ -145,8 +149,8 @@ svg {
   display: none !important;
 }
 
-.button-hug {
-  background: var(--color-surface);
+/* .button-hug { */
+  /* background: var(--color-surface);
   border-radius: 32px;
   border: none;
   bottom: 7px;
@@ -156,17 +160,19 @@ svg {
   padding: 0.5rem;
   position: fixed;
   width: 60px;
-  z-index: 3;
-}
+  z-index: 3; */
+/* } */
 
 button {
-  background: var(--color-surface);
+  background: none; 
+  /* //var(--color-surface); */
   border-radius: 32px;
-  border: var(--color-border) solid 1px;
-  bottom: 10px;
+  border: none; 
+  /* var(--color-border) solid 1px; */
+  top: 2px;
   cursor: pointer;
-  left: 10px;
-  padding: 0.5rem;
+  right: 100px;
+    padding: 0.5rem;
   position: fixed;
   z-index: 5;
 }
@@ -179,9 +185,9 @@ button svg {
   stroke: var(--color-border);
 }
 
-button:hover {
+/* button:hover {
   background: var(--color-border);
-}
+} */
 
 button:hover svg path {
   fill: var(--color-bg);
