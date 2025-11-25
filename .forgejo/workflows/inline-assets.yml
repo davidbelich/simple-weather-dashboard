@@ -45,7 +45,7 @@ jobs:
           API_KEY: ${{ secrets.API_KEY }}
         run: |
           # Abort if the secret is missing
-          if [ -z "$API_KEY_FALLBACK" ]; then
+          if [ -z "API_KEY_FALLBACK" ]; then
             echo "❌ API_KEY_FALLBACK secret is not set!"
             exit 1
           fi
